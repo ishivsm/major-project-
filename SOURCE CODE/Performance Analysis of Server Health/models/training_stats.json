@@ -1,0 +1,1 @@
+{"binary_accuracy": 100.0, "severity_accuracy": 100.0, "samples": 20000, "features": 11, "binary_metrics": {"precision": 100.0, "recall": 100.0, "f1": 100.0}, "severity_metrics": {"precision": 100.0, "recall": 100.0, "f1": 100.0}}

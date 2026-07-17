@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Preprocess Dataset</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        /* ---------- PAGE LAYOUT ---------- */
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            background: #020617;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 8px 16px;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 6px;
+            color: #e5e7eb;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #38bdf8;
+            color: #020617;
+        }
+
+        /* ---------- MAIN ---------- */
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ---------- CARD ---------- */
+        .card {
+            background: rgba(2, 6, 23, 0.92);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+            text-align: center;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- STATUS ---------- */
+        .success {
+            color: #22c55e;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            color: #ef4444;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* ---------- STATS ---------- */
+        .stats {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            text-align: left;
+        }
+
+        .stat {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        .stat b {
+            color: #38bdf8;
+        }
+
+        /* ---------- BUTTON ---------- */
+        a.button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 22px;
+            background: #38bdf8;
+            color: #020617;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        a.button:hover {
+            background: #0ea5e9;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: #020617;
+            border-top: 1px solid #1e293b;
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .card {
+                padding: 22px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>DDoS Detection Engine</h1>
+        <p>Traffic Dataset Preprocessing Module</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Preprocessing Status</h2>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+
+            {% elif preprocessed %}
+            <p class="success">Dataset Preprocessed Successfully ✅</p>
+
+            <div class="stats">
+                <div class="stat">📄 Rows Processed: <b>{{ rows }}</b></div>
+                <div class="stat">📊 Features Selected: <b>{{ features }}</b></div>
+                <div class="stat">⚙ Scaling Method: <b>StandardScaler</b></div>
+                <div class="stat">💾 Output Artifacts: <b>CSV + scaler.pkl</b></div>
+                <div class="stat">🧹 Missing Values: <b>Handled</b></div>
+                <div class="stat">🔁 Data Status: <b>Ready for Training</b></div>
+            </div>
+
+            {% else %}
+            <p>Starting preprocessing...</p>
+            {% endif %}
+
+            <a href="/detector_home" class="button">Back to Dashboard</a>
+        </div>
+    </main>
+
+    <footer>
+        Server Health & DDoS Monitoring Platform — Real-Time Traffic Intelligence System
+    </footer>
+
+</body>
+
+</html>

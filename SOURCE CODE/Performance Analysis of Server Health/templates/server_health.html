@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Server Health Monitor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        /* ---------- BODY ---------- */
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            background: #020617;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* ---------- MAIN ---------- */
+        main {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- CARD ---------- */
+        .card {
+            background: rgba(2, 6, 23, 0.9);
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 18px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #1e293b;
+            font-size: 14px;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric span {
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        /* ---------- STATUS ---------- */
+        .status-box {
+            margin-top: 25px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background: #020617;
+            border: 1px solid #1e293b;
+        }
+
+        .status-box h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        #status {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            margin-top: 40px;
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            background: #020617;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Server Health Monitoring</h1>
+        <p>Real-Time Performance & DDoS Impact Analysis</p>
+    </header>
+
+    <main>
+        <div class="card">
+
+            <h3>Server Health & Performance Monitor</h3>
+
+            <div class="metric">
+                <p><b>Average Traffic Load</b></p>
+                <span><span id="load"></span> packets/sec</span>
+            </div>
+
+            <div class="metric">
+                <p><b>Attack Ratio</b></p>
+                <span><span id="ratio"></span> %</span>
+            </div>
+
+            <div class="metric">
+                <p><b>Blocked Requests</b></p>
+                <span id="blocked"></span>
+            </div>
+
+            <div class="metric">
+                <p><b>Rate-Limited Requests</b></p>
+                <span id="limited"></span>
+            </div>
+
+            <div class="status-box">
+                <h3>Status: <span id="status"></span></h3>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        Server Health & DDoS Monitoring Platform — Live Status Dashboard
+    </footer>
+
+    <script>
+        function updateHealth() {
+            fetch("/server_health")
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("load").innerText = data.load;
+                    document.getElementById("ratio").innerText = data.attack_ratio;
+                    document.getElementById("blocked").innerText = data.blocked;
+                    document.getElementById("limited").innerText = data.rate_limited;
+
+                    let status = document.getElementById("status");
+                    status.innerText = data.status;
+
+                    status.style.color =
+                        data.status === "HEALTHY" ? "green" :
+                        data.status === "DEGRADED" ? "orange" : "red";
+                });
+        }
+
+        setInterval(updateHealth, 2000);
+    </script>
+
+</body>
+
+</html>

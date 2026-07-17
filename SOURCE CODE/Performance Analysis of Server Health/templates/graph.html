@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Live Traffic ECG Graph</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        /* ---------- BODY ---------- */
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            background: #020617;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* ---------- MAIN ---------- */
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- CARD ---------- */
+        .card {
+            background: rgba(2, 6, 23, 0.85);
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* ---------- CANVAS ---------- */
+        canvas {
+            width: 100% !important;
+            max-height: 420px;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            margin-top: 50px;
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            background: #020617;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Live Traffic Monitoring</h1>
+        <p>Real-Time ECG-Style Network Traffic Visualization</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h3>Live Traffic ECG Graph</h3>
+            <canvas id="ecgChart"></canvas>
+        </div>
+    </main>
+
+    <footer>
+        Server Health & DDoS Monitoring Platform — Real-Time Traffic Intelligence System
+    </footer>
+
+    <script>
+        const ctx = document.getElementById("ecgChart").getContext("2d");
+
+        const chart = new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: [],
+                datasets: [{
+                    label: "Packet Rate (Packets/sec)",
+                    data: [],
+                    borderWidth: 2,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                animation: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        function updateGraph() {
+            fetch("/traffic_graph")
+                .then(res => res.json())
+                .then(data => {
+                    chart.data.labels = data.times;
+                    chart.data.datasets[0].data = data.rates;
+                    chart.update();
+                });
+        }
+
+        setInterval(updateGraph, 1000);
+    </script>
+
+</body>
+
+</html>

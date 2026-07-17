@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Server Health Monitoring & DDoS Detection Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        /* ---------- BODY ---------- */
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            background: linear-gradient(135deg, #020617, #020617);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 15px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- NAV ---------- */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 10px 18px;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 6px;
+            color: #e5e7eb;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #38bdf8;
+            color: #020617;
+            border-color: #38bdf8;
+        }
+
+        /* ---------- MAIN ---------- */
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- SECTIONS ---------- */
+        section {
+            background: rgba(2, 6, 23, 0.85);
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        section h2 {
+            font-size: 20px;
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        section p {
+            font-size: 14px;
+            color: #cbd5f5;
+            margin-bottom: 12px;
+        }
+
+        /* ---------- LIST ---------- */
+        section ul {
+            padding-left: 20px;
+        }
+
+        section ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        /* ---------- INFO BOX ---------- */
+        .info-box {
+            background: linear-gradient(135deg, #020617, #020617);
+            border-left: 4px solid #38bdf8;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            margin-top: 40px;
+            padding: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            background: #020617;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav a {
+                font-size: 13px;
+                padding: 8px 14px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Performance Analysis of Machine Learning Techniques For Server Health</h1>
+        <p>Real-Time DDoS Detection, Severity Analysis, and Server Health Monitoring Platform</p>
+
+        <nav>
+            <a href="/detector_login">DDoS Detection Engine</a>
+            <a href="/traffic_generator" target="_blank">Synthetic Traffic Generator</a>
+            <a href="/attacker" target="_blank">Attacker</a>
+            <a href="/admin_login" target="_blank">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>System Overview</h2>
+            <p>
+                This platform continuously monitors network traffic to assess server health and
+                detect Distributed Denial of Service (DDoS) attacks in real time. Incoming traffic
+                is analysed using machine learning models operating on fixed-duration traffic
+                windows to identify malicious behavior and evaluate its impact on server stability.
+            </p>
+            <p>
+                The system is designed to operate under realistic multi-user conditions, combining
+                legitimate background traffic with potential attack traffic and applying adaptive
+                mitigation strategies to maintain service availability.
+            </p>
+        </section>
+
+        <section>
+            <h2>Operational Modules</h2>
+            <ul>
+                <li><b>Attacker Module</b> – Simulates client traffic behavior ranging from normal usage to
+                    high-intensity flooding patterns.</li>
+                <li><b>Synthetic Traffic Generator</b> – Produces continuous background traffic to emulate real-world
+                    server load conditions.</li>
+                <li><b>DDoS Detection Engine</b> – Analyses time-windowed traffic features using trained machine
+                    learning models.</li>
+                <li><b>Administrative Control Panel</b> – Provides real-time visibility and mitigation controls such as
+                    IP blocking and rate limiting.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Traffic Analysis & Machine Learning Pipeline</h2>
+            <p>
+                Network traffic is processed in fixed time windows and converted into flow-level
+                features including packet transmission rate, flow duration, packet length statistics,
+                and TCP flag distributions. These features are used as inputs to a two-stage machine
+                learning pipeline.
+            </p>
+
+            <div class="info-box">
+                Stage 1 → Binary Classification (Normal vs DDoS)<br>
+                Stage 2 → Severity Classification (Low / Medium / High)
+            </div>
+        </section>
+
+        <section>
+            <h2>Server Health Monitoring</h2>
+            <p>
+                Server health is evaluated continuously based on live traffic behavior and active
+                mitigation rules. Metrics such as average traffic load, attack ratio, and control
+                actions are combined to derive an overall health state.
+            </p>
+
+            <div class="info-box">
+                HEALTHY → Normal traffic dominance<br>
+                DEGRADED → Elevated malicious activity<br>
+                CRITICAL → Sustained or high-severity attack conditions
+            </div>
+        </section>
+
+        <section>
+            <h2>Mitigation & Control</h2>
+            <p>
+                Upon detection of malicious activity, administrative controls can be applied in
+                real time. IP blocking prevents further traffic from confirmed attackers, while
+                rate limiting reduces traffic intensity without fully denying access. These actions
+                are enforced prior to traffic analysis to prevent unnecessary load on the detection
+                engine.
+            </p>
+        </section>
+
+        <section>
+            <h2>Technology Stack</h2>
+            <ul>
+                <li>Backend: Python, Flask</li>
+                <li>Machine Learning: Scikit-learn (Ensemble Models)</li>
+                <li>Data Processing: Pandas, NumPy</li>
+                <li>Visualization: Matplotlib</li>
+                <li>Storage & Control: MySQL</li>
+                <li>Frontend: HTML, CSS, JavaScript</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        Server Health & DDoS Monitoring Platform — Real-Time Traffic Intelligence System
+    </footer>
+
+</body>
+
+</html>

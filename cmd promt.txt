@@ -1,0 +1,29 @@
+cd "C:\Users\shivp\music\Performance Analysis of Machine Learning Techniques For Server Health\SOURCE CODE\Performance Analysis of Server Health"
+
+after this--:\Users\shivp\Desktop\Performance Analysis of Machine Learning Techniques For Server Health\SOURCE CODE\Performance Analysis of Server Health>+python app.py
+activated
+
+
+database connection--
+step 1
+ CREATE DATABASE ddos_system;
+step 2
+USE ddos_system;
+step 3
+CREATE TABLE attackers_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ip_address VARCHAR(50),
+    status VARCHAR(50),
+    severity VARCHAR(50),
+    packet_rate FLOAT,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE ip_controls (
+    ip_address VARCHAR(50) PRIMARY KEY,
+    action VARCHAR(50)
+);
+step 4
+for verification 
+SHOW TABLES;
+

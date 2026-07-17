@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DDoS Traffic Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        /* ---------- BODY ---------- */
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            background: #020617;
+            padding: 18px 24px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #38bdf8;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- MAIN CONTAINER ---------- */
+        .container {
+            max-width: 720px;
+            margin: 40px auto;
+            background: rgba(2, 6, 23, 0.9);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 16px;
+            font-size: 22px;
+        }
+
+        /* ---------- INFO BOX ---------- */
+        .info {
+            font-size: 14px;
+            color: #cbd5f5;
+            background: #020617;
+            padding: 14px;
+            border-left: 4px solid #38bdf8;
+            border-radius: 6px;
+            margin-bottom: 22px;
+        }
+
+        /* ---------- FORM ---------- */
+        form input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #1e293b;
+            background: #020617;
+            color: #e5e7eb;
+            font-size: 14px;
+        }
+
+        form input::placeholder {
+            color: #94a3b8;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+        }
+
+        /* ---------- BUTTON ---------- */
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            background: #38bdf8;
+            color: #020617;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        /* ---------- RESULT ---------- */
+        .result {
+            margin-top: 24px;
+            padding: 16px;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 15px;
+            color: #e5e7eb;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .container {
+                margin: 24px 16px;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="/detector_home">← Back to Detection Engine</a>
+    </header>
+
+    <div class="container">
+        <h2>DDoS Traffic Prediction</h2>
+
+        <div class="info">
+            This interface allows real-time evaluation of network traffic windows using
+            trained machine learning models. The input values represent flow-level and
+            packet-level statistics derived from monitored network traffic.
+        </div>
+
+        <form method="POST">
+            <input name="flow_duration" placeholder="Flow Duration (seconds)" required>
+            <input name="total_fwd_packets" placeholder="Total Forward Packets" required>
+            <input name="total_bwd_packets" placeholder="Total Backward Packets" required>
+            <input name="flow_packets" placeholder="Flow Packets per Second" required>
+            <input name="flow_bytes" placeholder="Flow Bytes per Second" required>
+            <input name="fwd_pkt_len" placeholder="Forward Packet Length Mean" required>
+            <input name="bwd_pkt_len" placeholder="Backward Packet Length Mean" required>
+            <input name="pkt_len_std" placeholder="Packet Length Standard Deviation" required>
+            <input name="syn_flag" placeholder="SYN Flag Count" required>
+            <input name="ack_flag" placeholder="ACK Flag Count" required>
+            <input name="rst_flag" placeholder="RST Flag Count" required>
+
+            <button type="submit">Analyze Traffic Window</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            Detection Result: {{ result }}
+            {% if severity %}
+            <br>Attack Severity: {{ severity }}
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DDoS Detection Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        /* ---------- BODY ---------- */
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            background: #020617;
+            padding: 28px 20px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        header h1 {
+            font-size: 26px;
+            color: #38bdf8;
+            margin-bottom: 14px;
+        }
+
+        /* ---------- NAV ---------- */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 10px 18px;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 6px;
+            color: #e5e7eb;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #38bdf8;
+            color: #020617;
+            border-color: #38bdf8;
+        }
+
+        /* ---------- MAIN ---------- */
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- SECTIONS ---------- */
+        section {
+            background: rgba(2, 6, 23, 0.88);
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        section h2 {
+            font-size: 20px;
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        section p {
+            font-size: 14px;
+            color: #cbd5f5;
+            margin-bottom: 12px;
+        }
+
+        /* ---------- LIST ---------- */
+        section ul {
+            padding-left: 20px;
+        }
+
+        section ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        /* ---------- PIPELINE BOX ---------- */
+        .pipeline {
+            background: linear-gradient(135deg, #020617, #020617);
+            border-left: 4px solid #38bdf8;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            margin-top: 40px;
+            padding: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            background: #020617;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav a {
+                font-size: 13px;
+                padding: 8px 14px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>DDoS Detection Engine</h1>
+
+    <nav>
+        <a href="/upload">Upload</a>
+        <a href="/preprocess_page">Preprocess</a>
+        <a href="/train">Train</a>
+        <a href="/predict">Predict DDoS</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main>
+
+    <section>
+        <h2>Module Overview</h2>
+        <p>
+            The DDoS Detection Engine is the core analytical component of the platform. It is
+            responsible for transforming raw network traffic data into meaningful intelligence
+            by applying machine learning techniques for real-time attack detection and severity
+            assessment.
+        </p>
+        <p>
+            This module operates on time-windowed traffic features and supports both offline
+            model training and online prediction, enabling accurate identification of malicious
+            traffic patterns under realistic network conditions.
+        </p>
+    </section>
+
+    <section>
+        <h2>Detection Pipeline</h2>
+        <p>
+            Traffic analysis is performed through a structured, multi-stage workflow that ensures
+            accuracy, scalability, and interpretability of detection results.
+        </p>
+
+        <div class="pipeline">
+            Dataset Upload → Feature Preprocessing → Model Training<br>
+            → Binary DDoS Detection → Severity Classification
+        </div>
+    </section>
+
+    <section>
+        <h2>Functional Capabilities</h2>
+        <ul>
+            <li><b>Dataset Ingestion:</b> Supports structured CSV-based traffic datasets for analysis.</li>
+            <li><b>Feature Preprocessing:</b> Performs data cleaning, normalization, and feature scaling.</li>
+            <li><b>Binary Classification:</b> Distinguishes between normal traffic and DDoS attack traffic.</li>
+            <li><b>Severity Analysis:</b> Estimates attack intensity as low, medium, or high.</li>
+            <li><b>Model Evaluation:</b> Generates performance metrics including accuracy, precision, recall, and confusion matrices.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Machine Learning Models</h2>
+        <p>
+            The detection engine utilizes supervised ensemble learning models trained on
+            flow-level network traffic features. These models are optimized to capture both
+            volumetric and protocol-level anomalies, particularly those associated with
+            SYN flood–based DDoS attacks.
+        </p>
+        <ul>
+            <li>Binary classifier for attack detection</li>
+            <li>Multiclass classifier for severity estimation</li>
+            <li>Standardized feature scaling for consistent prediction</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Operational Integration</h2>
+        <p>
+            Prediction outputs generated by the detection engine are consumed by the
+            administrative control module to enforce mitigation actions such as IP blocking
+            and rate limiting. The results also contribute to continuous server health
+            evaluation by correlating attack frequency and traffic load.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    DDoS Detection Engine — Real-Time Traffic Analysis & Threat Classification
+</footer>
+
+</body>
+
+</html>

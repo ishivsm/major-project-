@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic Traffic Generator</title>
+
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        /* ---------- BODY ---------- */
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            background: #020617;
+            padding: 26px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* ---------- MAIN ---------- */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* ---------- CARD ---------- */
+        .box {
+            background: rgba(2, 6, 23, 0.9);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 30px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .box h2 {
+            font-size: 22px;
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #cbd5f5;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- STATUS ---------- */
+        .status {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .on {
+            color: #22c55e;
+            font-weight: 700;
+        }
+
+        .off {
+            color: #ef4444;
+            font-weight: 700;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        button {
+            padding: 10px 22px;
+            margin: 6px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        button:first-of-type {
+            background: #22c55e;
+            color: #020617;
+        }
+
+        button:first-of-type:hover {
+            background: #16a34a;
+        }
+
+        button:last-of-type {
+            background: #ef4444;
+            color: #020617;
+        }
+
+        button:last-of-type:hover {
+            background: #dc2626;
+        }
+
+        /* ---------- INFO ---------- */
+        .info {
+            background: #020617;
+            border-left: 4px solid #38bdf8;
+            padding: 16px;
+            margin-top: 22px;
+            font-size: 13px;
+            border-radius: 8px;
+            text-align: left;
+            color: #e5e7eb;
+        }
+
+        .info b {
+            color: #38bdf8;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: #020617;
+            border-top: 1px solid #1e293b;
+            text-align: center;
+            padding: 14px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Synthetic Traffic Generator</h1>
+        <p>Baseline Traffic Simulation • Real-Time Server Load Modeling</p>
+    </header>
+
+    <main>
+        <div class="box">
+            <h2>Traffic Generator Control</h2>
+
+            <p class="description">
+                This module continuously generates legitimate background network traffic
+                to emulate real-world multi-user server activity. The generated traffic
+                is analysed by the detection engine to establish baseline server behavior
+                under normal operating conditions.
+            </p>
+
+            <p class="status">
+                Status:
+                <span id="gen-status" class="off">OFF</span>
+            </p>
+
+            <button onclick="startGenerator()">Start Generator</button>
+            <button onclick="stopGenerator()">Stop Generator</button>
+
+            <div class="info">
+                <b>Traffic Characteristics:</b><br>
+                • Packet rates within normal operating thresholds<br>
+                • Balanced forward and backward packet flows<br>
+                • Low variance in packet length distribution<br>
+                • No malicious TCP flag behavior<br><br>
+
+                <b>Operational Role:</b><br>
+                • Establishes baseline traffic patterns<br>
+                • Supports realistic server load conditions<br>
+                • Improves reliability of DDoS detection<br>
+                • Runs independently of attacker simulation
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Server Health & DDoS Monitoring Platform — Synthetic Traffic Module
+    </footer>
+
+    <script>
+        function updateStatus() {
+            fetch("/generator/status")
+                .then(res => res.json())
+                .then(data => {
+                    const statusEl = document.getElementById("gen-status");
+
+                    if (data.running) {
+                        statusEl.innerText = "ON";
+                        statusEl.className = "on";
+                    } else {
+                        statusEl.innerText = "OFF";
+                        statusEl.className = "off";
+                    }
+                });
+        }
+
+        function startGenerator() {
+            fetch("/generator/start").then(updateStatus);
+        }
+
+        function stopGenerator() {
+            fetch("/generator/stop").then(updateStatus);
+        }
+
+        setInterval(updateStatus, 5000);
+        updateStatus();
+    </script>
+
+</body>
+
+</html>
